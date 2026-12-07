@@ -1,0 +1,22 @@
+class Solution:
+    def isHappy(self, n: int) -> bool:
+        seen = set()
+        if n==1:
+            return True
+        while n!=1 and n>0:
+            seen.add(n)
+            sum = 0
+            while n>0:
+                digit = n % 10
+                sum += digit **2
+                n = n//10
+            
+            if sum ==1:
+                return True
+            else:
+                if(sum in seen):
+                    return False
+            n = sum
+        
+        return False
+
